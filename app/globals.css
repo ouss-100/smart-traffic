@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -121,3 +120,118 @@
     @apply bg-background text-foreground;
   }
 }
+
+/*
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+@layer base {
+  :root {
+    --background: 210 15% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 210 15% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 210 15% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 195 100% 60%;
+    --primary-foreground: 210 15% 8%;
+
+    --secondary: 210 15% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 210 15% 15%;
+    --muted-foreground: 210 20% 65%;
+
+    --accent: 195 100% 60%;
+    --accent-foreground: 210 15% 8%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 75% 55%;
+    --success-foreground: 210 15% 8%;
+
+    --warning: 43 100% 60%;
+    --warning-foreground: 210 15% 8%;
+
+    --border: 210 15% 20%;
+    --input: 210 15% 15%;
+    --ring: 195 100% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom monitoring theme variables
+    --monitor-bg: 210 15% 6%;
+    --monitor-card: 210 15% 12%;
+    --monitor-border: 210 15% 25%;
+    --camera-online: 142 75% 55%;
+    --camera-offline: 0 75% 60%;
+    --alert-critical: 0 75% 60%;
+    --alert-warning: 43 100% 60%;
+    --alert-info: 195 100% 60%;
+
+    /* Gradients
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(195 100% 60%),
+      hsl(195 100% 45%)
+    );
+    --gradient-dark: linear-gradient(135deg, hsl(210 15% 8%), hsl(210 15% 12%));
+    --gradient-card: linear-gradient(
+      135deg,
+      hsl(210 15% 10%),
+      hsl(210 15% 14%)
+    );
+
+    /* Shadows
+    --shadow-glow: 0 0 30px hsl(195 100% 60% / 0.3);
+    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.4);
+    --shadow-monitor: 0 4px 16px hsl(0 0% 0% / 0.6);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode uses same values as our monitoring theme
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+  */

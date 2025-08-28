@@ -90,44 +90,6 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-monitor-bg">
       {/* Header */}
-      <header className="bg-gradient-dark border-b border-monitor-border shadow-monitor">
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-primary/20 rounded-lg">
-                <Shield className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <h1 className="text-xl font-bold">SecureWatch</h1>
-                <p className="text-sm text-muted-foreground">
-                  Monitoring System
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <Button variant="ghost" size="icon">
-                <Search className="w-5 h-5" />
-              </Button>
-              <Button variant="ghost" size="icon" className="relative">
-                <Bell className="w-5 h-5" />
-                {alerts.filter((a) => !a.acknowledged).length > 0 && (
-                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-destructive rounded-full animate-pulse" />
-                )}
-              </Button>
-              <Link href="/admin">
-                <Button variant="ghost" size="icon">
-                  <UserCog className="w-5 h-5" />
-                </Button>
-              </Link>
-              <Button variant="ghost" size="icon">
-                <Settings className="w-5 h-5" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      </header>
-
       {/* Hero Section */}
       <section className="relative py-20 overflow-hidden">
         <div className="absolute inset-0">

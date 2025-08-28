@@ -1,103 +1,225 @@
+"use client";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { CameraFeed } from "@/components/camera-feed";
+import { AlertPanel } from "@/components/alert-panel";
+import { MonitoringStats } from "@/components/monitoring-stats";
+import { Shield, Settings, Search, Bell, UserCog } from "lucide-react";
+import { assets } from "@/assets/assets";
+import Link from "next/link";
 import Image from "next/image";
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+const Index = () => {
+  const [alerts, setAlerts] = useState([
+    {
+      id: "1",
+      type: "critical" as const,
+      camera: "Front Entrance",
+      message: "Motion detected after hours",
+      timestamp: "2 minutes ago",
+      acknowledged: false,
+    },
+    {
+      id: "2",
+      type: "warning" as const,
+      camera: "Parking Lot",
+      message: "Camera angle adjusted",
+      timestamp: "15 minutes ago",
+      acknowledged: false,
+    },
+    {
+      id: "3",
+      type: "info" as const,
+      camera: "Reception",
+      message: "Recording started",
+      timestamp: "1 hour ago",
+      acknowledged: true,
+    },
+  ]);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const cameras = [
+    {
+      name: "Front Entrance",
+      location: "Main Building Entry",
+      status: "online" as const,
+      isRecording: true,
+      lastAlert: "2 minutes ago",
+    },
+    {
+      name: "Parking Lot",
+      location: "East Side Parking",
+      status: "online" as const,
+      isRecording: true,
+    },
+    {
+      name: "Reception Area",
+      location: "Main Building Lobby",
+      status: "online" as const,
+      isRecording: true,
+    },
+    {
+      name: "Back Exit",
+      location: "Emergency Exit",
+      status: "warning" as const,
+      isRecording: false,
+    },
+    {
+      name: "Server Room",
+      location: "IT Department",
+      status: "offline" as const,
+      isRecording: false,
+      lastAlert: "1 hour ago",
+    },
+    {
+      name: "Warehouse",
+      location: "Storage Area",
+      status: "online" as const,
+      isRecording: true,
+    },
+  ];
+
+  const handleAcknowledgeAlert = (alertId: string) => {
+    setAlerts(
+      alerts.map((alert) =>
+        alert.id === alertId ? { ...alert, acknowledged: true } : alert
+      )
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-monitor-bg">
+      {/* Header */}
+      <header className="bg-gradient-dark border-b border-monitor-border shadow-monitor">
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2 bg-primary/20 rounded-lg">
+                <Shield className="w-6 h-6 text-primary" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold">SecureWatch</h1>
+                <p className="text-sm text-muted-foreground">
+                  Monitoring System
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <Button variant="ghost" size="icon">
+                <Search className="w-5 h-5" />
+              </Button>
+              <Button variant="ghost" size="icon" className="relative">
+                <Bell className="w-5 h-5" />
+                {alerts.filter((a) => !a.acknowledged).length > 0 && (
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-destructive rounded-full animate-pulse" />
+                )}
+              </Button>
+              <Link href="/admin">
+                <Button variant="ghost" size="icon">
+                  <UserCog className="w-5 h-5" />
+                </Button>
+              </Link>
+              <Button variant="ghost" size="icon">
+                <Settings className="w-5 h-5" />
+              </Button>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative py-20 overflow-hidden">
+        <div className="absolute inset-0">
           <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            src={assets.heromonitor}
+            alt="Security monitoring dashboard"
+            className="w-full h-full object-cover opacity-30"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          <div className="absolute inset-0 bg-gradient-to-r from-monitor-bg via-monitor-bg/80 to-monitor-bg" />
+        </div>
+
+        <div className="relative container mx-auto px-6 text-center">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-primary bg-clip-text text-transparent">
+            Advanced Security
+            <br />
+            Monitoring System
+          </h1>
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Real-time surveillance with intelligent alerts. Monitor your
+            premises 24/7 with our state-of-the-art security system.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" className="shadow-glow">
+              View Live Feeds
+            </Button>
+            <Button variant="outline" size="lg">
+              System Settings
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Dashboard */}
+      <div className="container mx-auto px-6 pb-12 space-y-8">
+        {/* Stats Overview */}
+        <MonitoringStats
+          totalCameras={cameras.length}
+          onlineCameras={cameras.filter((c) => c.status === "online").length}
+          activeAlerts={alerts.filter((a) => !a.acknowledged).length}
+          systemUptime="99.9%"
+        />
+
+        {/* Camera Grid and Alerts */}
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Camera Feeds */}
+          <div className="lg:col-span-2 space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold">Live Camera Feeds</h2>
+              <Button variant="outline" size="sm">
+                Manage Cameras
+              </Button>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-4">
+              {cameras.map((camera, index) => (
+                <CameraFeed key={index} {...camera} />
+              ))}
+            </div>
+          </div>
+
+          {/* Alert Panel */}
+          <div className="space-y-6">
+            <AlertPanel
+              alerts={alerts}
+              onAcknowledge={handleAcknowledgeAlert}
+            />
+
+            {/* Quick Actions */}
+            <Card className="bg-gradient-card border-monitor-border shadow-card">
+              <CardContent className="p-6">
+                <h3 className="font-semibold mb-4">Quick Actions</h3>
+                <div className="space-y-3">
+                  <Button variant="outline" className="w-full justify-start">
+                    <Shield className="w-4 h-4 mr-2" />
+                    Enable All Cameras
+                  </Button>
+                  <Button variant="outline" className="w-full justify-start">
+                    <Bell className="w-4 h-4 mr-2" />
+                    Test Alert System
+                  </Button>
+                  <Button variant="outline" className="w-full justify-start">
+                    <Settings className="w-4 h-4 mr-2" />
+                    System Configuration
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
     </div>
   );
-}
+};
+
+export default Index;
